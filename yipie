@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A message from Kharlita</title>
+
+<style>
+body {
+  font-family: Georgia, serif;
+  margin: 0;
+  text-align: center;
+  color: #2c3e50;
+  background: linear-gradient(-45deg, #dff3ff, #cdeaff, #eaf6ff, #bfe4ff);
+  background-size: 400% 400%;
+  animation: bg 10s ease infinite;
+}
+
+@keyframes bg {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container { padding: 50px; }
+.hidden { display: none; }
+
+h1, h2 { color: #5aa9e6; }
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #a8d8ff;
+  cursor: pointer;
+}
+
+input {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #bcdffb;
+}
+
+.icon {
+  font-size: 65px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+/* vinyl */
+.vinyl {
+  width: 140px;
+  height: 140px;
+  margin: 20px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #333 40%, #000 60%);
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from {transform: rotate(0deg);}
+  to {transform: rotate(360deg);}
+}
+
+/* typing */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  border-right: 2px solid #5aa9e6;
+  white-space: nowrap;
+  animation: typing 4s steps(40,end) forwards;
+  width: 0;
+}
+
+@keyframes typing {
+  from {width: 0;}
+  to {width: 100%;}
+}
+
+/* final screen */
+#finalScreen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div class="container" id="lock">
+  <h1>A message from Kharlita 💌</h1>
+  <p>Enter passcode to open</p>
+  <input type="password" id="mainPass">
+  <button onclick="openSite()">Open</button>
+</div>
+
+<!-- HOME -->
+<div class="container hidden" id="home">
+  <h2>Choose an icon ✨</h2>
+
+  <div onclick="openLetterPass()">
+    <p class="icon">💌</p>
+    <p>Kharlita’s gentle whisper</p>
+  </div>
+
+  <div onclick="openSongPass()">
+    <p class="icon">🎵</p>
+    <p>A song that reminds me of you</p>
+  </div>
+</div>
+
+<!-- LETTER PASS -->
+<div class="container hidden" id="letterPass">
+  <h2>Enter letter passcode</h2>
+  <input type="password" id="letterCode">
+  <button onclick="openLetter()">Open</button>
+</div>
+
+<!-- LETTER -->
+<div class="container hidden" id="letter">
+  <h2>Kharlita’s gentle whisper 💙</h2>
+  <p class="typewriter">(Your letter will go here 💌)</p>
+</div>
+
+<!-- SONG PASS -->
+<div class="container hidden" id="songPass">
+  <h2>Enter passcode</h2>
+  <input type="password" id="songCode">
+  <button onclick="openSong()">Open</button>
+</div>
+
+<!-- SONG -->
+<div class="container hidden" id="song">
+  <h2>SUMMER – Brockhampton 🎶</h2>
+
+  <div class="vinyl"></div>
+
+  <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/66dQdXAbtuPdSasezCQVZE"
+    width="300" height="80"
+    frameborder="0"></iframe>
+</div>
+
+<!-- FINAL -->
+<div id="finalScreen" class="hidden">
+  <h1>Thank you for reading it all 💙</h1>
+
+  <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/29eiVZ3R6iJcXB01dOAl6H"
+    width="300" height="80"
+    frameborder="0"></iframe>
+</div>
+
+<script>
+
+let letterDone = false;
+let songDone = false;
+
+/* OPEN SITE */
+function openSite() {
+  if (document.getElementById("mainPass").value === "021826") {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+  } else {
+    alert("Wrong passcode 😭");
+  }
+}
+
+/* NAV */
+function openLetterPass() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("letterPass").classList.remove("hidden");
+}
+
+function openSongPass() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("songPass").classList.remove("hidden");
+}
+
+/* LETTER */
+function openLetter() {
+  if (document.getElementById("letterCode").value === "JACML") {
+    document.getElementById("letterPass").classList.add("hidden");
+    document.getElementById("letter").classList.remove("hidden");
+
+    letterDone = true;
+    checkEnd();
+  } else alert("Wrong 😭");
+}
+
+/* SONG */
+function openSong() {
+  if (document.getElementById("songCode").value === "121608") {
+    document.getElementById("songPass").classList.add("hidden");
+    document.getElementById("song").classList.remove("hidden");
+
+    songDone = true;
+    checkEnd();
+  } else alert("Wrong 😭");
+}
+
+/* ENDING */
+function checkEnd() {
+  if (letterDone && songDone) {
+    setTimeout(() => {
+      document.getElementById("letter").classList.add("hidden");
+      document.getElementById("song").classList.add("hidden");
+      document.getElementById("finalScreen").classList.remove("hidden");
+
+      launchConfetti();
+    }, 1500);
+  }
+}
+
+/* CONFETTI */
+function launchConfetti() {
+  let script = document.createElement("script");
+  script.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js";
+  script.onload = () => {
+    let end = Date.now() + 3000;
+
+    (function frame() {
+      confetti({
+        particleCount: 6,
+        spread: 90,
+        origin: { y: 0.6 }
+      });
+
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+  };
+
+  document.body.appendChild(script);
+}
+
+</script>
+
+</body>
+</html>
